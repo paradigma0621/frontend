@@ -73,33 +73,33 @@ No seu HTML, adicione no `<head>` **depois** do Bootstrap (para sobrescrever as 
 👉 Pergunto: você quer **um único tamanho fixo para tudo** (ex.: `16px` em todos os elementos) ou prefere **um tamanho base** (ex.: `body { font-size: 16px; }` e deixar os `h1`, `h2` etc. escalarem proporcionalmente)?
 
 * consideração entre declarar col-md-X (?) e col-X
-Apesar de ter utilizado vários exemplos nesse texto do uso de col-md-x:
+** ### Bootstrap 3
+Você precisava **sempre** indicar o breakpoint, inclusive no menor:
 
-## ✅ Sempre lado a lado em qualquer tamanho
+  * `col-xs-*` (extra small, <768px)
+  * `col-sm-*` (≥768px)
+  * `col-md-*` (≥992px)
+  * `col-lg-*` (≥1200px)
 
-Troque `col-md-2` por `col-2`:
+Exemplo:
 
 ```html
-<div class="row">
-  <div class="col-2" style="background:yellow;">OK ✅</div>
-  <div class="col-2" style="background:blue;">OK ✅</div>
-</div>
+<div class="col-xs-12 col-sm-6 col-md-4"></div>
 ```
-
- `col-2` = 2 colunas em **todas as larguras**.
- `col-md-2` = 2 colunas só em **médias (≥768px) pra cima**; em telas menores, ocupa 100%.
 
 ---
 
-## 🎯 Regra para lembrar
+** ### Bootstrap 4 e 5
 
- **`col-`** → sempre vale (independe do tamanho da tela).
- **`col-sm-`** → aplica de ≥576px pra cima.
- **`col-md-`** → aplica de ≥768px pra cima.
- **`col-lg-`** → aplica de ≥992px pra cima.
- **`col-xl-`** → aplica de ≥1200px pra cima.
- **`col-xxl-`** → aplica de ≥1400px pra cima.
+**O `xs` foi eliminado**.
+ O tamanho **menor (extra small)** virou **implícito**: você escreve só `col-*`.
+ Os outros breakpoints (`sm`, `md`, `lg`, `xl`, `xxl`) continuam iguais.
 
+Exemplo equivalente ao de cima em Bootstrap 4/5:
+
+```html
+<div class="col-12 col-sm-6 col-md-4"></div>
+```
 * diferenças entre declarar classes todas numa mesma linha, e em linhas diferentes (IMPORTANTE)
 ** Pergunta 1
 há diferença entre declarar:
